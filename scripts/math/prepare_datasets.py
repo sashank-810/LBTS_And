@@ -2,7 +2,7 @@ import json
 import argparse
 from glob import glob
 
-from datasets import Dataset
+from datasets import Dataset # type: ignore
 
 
 def last_boxed_only_string(string):

@@ -1,5 +1,8 @@
 import argparse
 from glob import glob
+import sys
+import os
+sys.path.append(os.getcwd())
 
 from tqdm import tqdm
 from datasets import load_from_disk

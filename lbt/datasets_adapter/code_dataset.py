@@ -256,7 +256,7 @@ class CodeAppsExamScorer(CodeExamScorer):
         return text
 
 
-class CodeAppsExamScorer(CodeExamScorer):
+class CodeChooseExamScorer(CodeExamScorer):
     NAME = "code_choose"
 
     def __init__(self, recall_mode=False):

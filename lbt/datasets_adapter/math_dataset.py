@@ -378,7 +378,7 @@ class MathMetaInfoMaker(FixedExamMaker):
                 if teaching_level is None:
                     self.logger.warn(
                         "The `level` feature of the teaching item is not set. Level"
-                        f" control `{control}` not supported."
+                        " control not supported."
                     )
                     continue
                 if control == "=":
@@ -401,7 +401,7 @@ class MathMetaInfoMaker(FixedExamMaker):
                 if "subject" not in t_item:
                     self.logger.warn(
                         "The `level` feature of the teaching item is not set. Level"
-                        f" control `{control}` not supported."
+                        f" control `{control}` not supported." # type: ignore
                     )
                     continue
                 exam_selected_dataset = self.exam_selected_dataset.filter(

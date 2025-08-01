@@ -1,10 +1,14 @@
 import os
 import copy
 import yaml
+import sys
 import argparse
 
-from tqdm import tqdm
-from datasets import Dataset, load_from_disk
+from tqdm import tqdm # type: ignore
+from datasets import Dataset, load_from_disk # type: ignore
+
+# Add the project root to the Python path to allow for `lbt` imports
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from lbt.base import Component
 from lbt.test import test_single_student, aggregate_scores
@@ -147,9 +151,9 @@ if __name__ == "__main__":
         # Decide the exam questions
         s_exam_dataset = exam_maker.make_exam_questions(teaching_items)
         # Record the exam questions and gt answers for this teaching question - rationale pair
-        output_item["exam_questions"] = s_exam_dataset["question"]
-        output_item["exam_gt_rationales"] = s_exam_dataset["rationale"]
-        output_item["exam_gt_answers"] = s_exam_dataset["answer"]
+        output_item["exam_questions"] = list(s_exam_dataset["question"])
+        output_item["exam_gt_rationales"] = list(s_exam_dataset["rationale"])
+        output_item["exam_gt_answers"] = list(s_exam_dataset["answer"])
 
         # Loop: Evaluate each student
         for student, stu_sample_cfg in zip(student_pool, student_sample_cfgs):

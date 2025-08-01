@@ -329,7 +329,7 @@ class ExamPrompter(Component):
 
 if __name__ == "__main__":
     from pprint import pprint
-    from termcolor import colored
+    from termcolor import colored #type: ignore
 
     teaching_items = load_from_disk(
         "../NLP-playground/examples/rationale/data/math_solution_worstRationale_10"

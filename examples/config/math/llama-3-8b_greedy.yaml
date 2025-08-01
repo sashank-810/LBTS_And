@@ -11,6 +11,7 @@ general_student_sample_cfg:
   do_sample: false
   num_return_sequences: 1
   temperature: 0
+  max_length: 12000
 
 exam_maker_type: fixed
 
